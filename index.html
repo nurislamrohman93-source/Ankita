@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ankita 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ min-height:100vh;
+ overflow-x:hidden;
+ font-family:'Poppins',sans-serif;
+ background:
+ radial-gradient(circle at 15% 20%,#fff0f6,transparent 35%),
+ radial-gradient(circle at 85% 80%,#ffacd0,transparent 35%),
+ linear-gradient(135deg,#ffdce9,#f8b9d4,#f9d9e8);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+/* Background decoration */
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background-image:
+ radial-gradient(#ffffffaa 1px,transparent 1px);
+ background-size:28px 28px;
+ pointer-events:none;
+}
+
+.card{
+ width:100%;
+ max-width:460px;
+ min-height:480px;
+ padding:35px 25px;
+ text-align:center;
+ border:1px solid #ffffffb8;
+ border-radius:32px;
+ background:rgba(255,255,255,.52);
+ backdrop-filter:blur(18px);
+ box-shadow:0 20px 70px #b84a7950;
+ position:relative;
+ z-index:2;
+}
+
+.top-heart{
+ font-size:65px;
+ animation:heartbeat 1.3s infinite;
+ margin-bottom:15px;
+}
+
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.17)}
+}
+
+h1{
+ font-family:'Playfair Display',serif;
+ color:#c52f70;
+ font-size:32px;
+ margin-bottom:12px;
+}
+
+.subtitle{
+ color:#98516d;
+ font-size:14px;
+ line-height:1.8;
+ margin-bottom:35px;
+}
+
+.buttons{
+ display:flex;
+ justify-content:center;
+ gap:18px;
+ min-height:55px;
+}
+
+button{
+ border:none;
+ border-radius:40px;
+ padding:14px 35px;
+ font-family:'Poppins',sans-serif;
+ font-weight:600;
+ font-size:15px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+#yes{
+ color:white;
+ background:linear-gradient(135deg,#ff75a9,#d92770);
+ box-shadow:0 8px 25px #e8438360;
+}
+
+#yes:hover{
+ transform:translateY(-4px) scale(1.06);
+}
+
+#no{
+ color:#d43e79;
+ background:white;
+ box-shadow:0 5px 20px #e8438320;
+}
+
+.footer{
+ color:#bd7190;
+ font-size:11px;
+ margin-top:35px;
+}
+
+/* Result screen */
+#result{
+ display:none;
+ animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.love-title{
+ font-family:'Great Vibes',cursive;
+ font-size:53px;
+ line-height:1.3;
+ color:#e52e78;
+ text-shadow:0 4px 18px #ff75a980;
+ animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+ from{text-shadow:0 0 5px #ff7aaa}
+ to{text-shadow:0 0 25px #ff4f91,0 0 40px #ffafd0}
+}
+
+.flower{
+ font-size:45px;
+ margin:10px 0 15px;
+ animation:flower 3s ease-in-out infinite;
+}
+
+@keyframes flower{
+ 50%{transform:rotate(12deg) scale(1.2)}
+}
+
+.message{
+ margin-top:22px;
+ padding:20px 15px;
+ background:#ffffff75;
+ border:1px solid white;
+ border-radius:22px;
+ color:#934765;
+ font-size:13px;
+ line-height:2.1;
+ text-align:left;
+}
+
+.message p{
+ margin:4px 0;
+}
+
+.signature{
+ margin-top:24px;
+ color:#d52c72;
+ font-family:'Great Vibes',cursive;
+ font-size:35px;
+}
+
+.from{
+ color:#a65378;
+ font-size:13px;
+ margin-top:8px;
+}
+
+.little{
+ font-size:12px;
+ color:#c17a98;
+ margin-top:22px;
+}
+
+/* Floating flowers and hearts */
+.floating{
+ position:fixed;
+ top:-40px;
+ z-index:5;
+ pointer-events:none;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{
+  transform:translateY(110vh) rotate(500deg);
+  opacity:0;
+ }
+}
+
+#noMessage{
+ display:none;
+ color:#d52c72;
+ font-size:13px;
+ margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="question">
+
+ <div class="top-heart">💗</div>
+
+ <h1>Do You Love Me?</h1>
+
+ <p class="subtitle">
+   Hey Ankita... 🌸<br>
+   I have something special to ask you.<br>
+   Please answer from your heart. 🥺
+ </p>
+
+ <div class="buttons">
+  <button id="yes" onclick="yesClicked()">YES 💖</button>
+  <button id="no" onclick="noClicked()">NO 🙈</button>
+ </div>
+
+ <p id="noMessage">Hehe... only YES is available! 🥹💗</p>
+
+ <div class="footer">
+  Made with love by Nurislam ♡
+ </div>
+
+</div>
+
+
+<div id="result">
+
+ <div class="flower">🌸🌷💐🌷🌸</div>
+
+ <div class="love-title">
+   Love Youu<br>
+   Ankita ❤️
+ </div>
+
+ <p style="color:#b75b80;font-size:13px;margin-top:10px;">
+   You are my favourite little happiness. 🦋
+ </p>
+
+ <div class="message">
+
+  <p>🌷 1. You make ordinary moments feel special.</p>
+  <p>💗 2. Your smile is one of my favourite things.</p>
+  <p>🦋 3. I hope happiness always finds its way to you.</p>
+  <p>🌸 4. You deserve beautiful things and endless smiles.</p>
+  <p>💕 5. Every memory is a little treasure.</p>
+  <p>✨ 6. Never forget how special you are.</p>
+  <p>🌹 7. I wish you success in everything you dream of.</p>
+  <p>🥹 8. May your days always be filled with joy.</p>
+  <p>🧸 9. Thank you for being you, Ankita.</p>
+  <p>❤️ 10. Sending you lots of love and happiness, always.</p>
+
+ </div>
+
+ <div class="signature">
+   Forever Yours ♡
+ </div>
+
+ <div class="from">
+   With love, Nurislam ❤️
+ </div>
+
+ <div class="little">
+   A little surprise made especially for you 🌸
+ </div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function yesClicked(){
+
+ document.getElementById("question").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ // Flower celebration
+ const flowers=["🌸","🌷","💐","🌹","💗","💕","🌺","✨","🦋"];
+
+ for(let i=0;i<65;i++){
+
+  setTimeout(()=>{
+
+   let item=document.createElement("div");
+   item.className="floating";
+   item.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+   item.style.left=Math.random()*100+"vw";
+   item.style.fontSize=(18+Math.random()*25)+"px";
+   item.style.animationDuration=(4+Math.random()*4)+"s";
+
+   document.body.appendChild(item);
+
+   setTimeout(()=>item.remove(),8000);
+
+  },i*65);
+
+ }
+
+}
+
+function noClicked(){
+
+ const no=document.getElementById("no");
+
+ no.style.display="none";
+
+ document.getElementById("noMessage").style.display="block";
+
+}
+
+</script>
+
+</body>
+  </html>
+  
